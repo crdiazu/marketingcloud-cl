@@ -2565,7 +2565,8 @@ html, body {
   }
 
   /* 3. Dock de navegación inferior limpio y perfectamente distribuido */
-  nav.main-nav {
+  nav.main-nav,
+  nav.main-nav.is-scrolled {
     position: fixed !important;
     top: auto !important;
     bottom: 0 !important;

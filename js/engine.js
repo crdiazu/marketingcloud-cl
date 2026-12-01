@@ -2181,12 +2181,16 @@
   }
 
   // ==========================================================================
-  // 12. CABECERA STICKY
+  // 12. CABECERA STICKY (SOLO ESCRITORIO > 820px; EN MÓVIL EL DOCK ES INFERIOR)
   // ==========================================================================
   var mainNav = document.querySelector('nav.main-nav');
   if (mainNav) {
     var scrollThreshold = 35;
     function handleNavScroll() {
+      if (window.innerWidth <= 820) {
+        mainNav.classList.remove('is-scrolled');
+        return;
+      }
       var currentY = window.pageYOffset || document.documentElement.scrollTop;
       if (currentY > scrollThreshold) {
         mainNav.classList.add('is-scrolled');
@@ -2195,6 +2199,7 @@
       }
     }
     window.addEventListener('scroll', handleNavScroll, { passive: true });
+    window.addEventListener('resize', handleNavScroll, { passive: true });
     handleNavScroll();
   }
 
