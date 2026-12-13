@@ -52,53 +52,6 @@
 </head>
 <body>
 
-  <!-- CANVAS ESPACIAL DE FONDO (Física magnética, gravedad variable y líquidos) -->
-  <canvas id="nebula-canvas"></canvas>
-  <div class="grid-bg" aria-hidden="true"></div>
-
-  <!-- CURSOR RETICULAR ESPACIAL (Alto contraste, Cero desenfoque) -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- MENÚ LATERAL IZQUIERDO QUE SE ARMA AL BAJAR (SCROLL-SPY RAIL) -->
-  <aside class="scroll-rail" id="scroll-rail" aria-label="Navegación de progreso en la página">
-    <div class="scroll-rail-line">
-      <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
-    </div>
-    <ul class="scroll-rail-list">
-      <li>
-        <a href="#inicio" class="rail-item active" data-section="inicio">
-          <span class="rail-dot"></span>
-          <span class="rail-label">01 / INICIO</span>
-        </a>
-      </li>
-      <li>
-        <a href="#servicios" class="rail-item" data-section="servicios">
-          <span class="rail-dot"></span>
-          <span class="rail-label">02 / 4 SERVICIOS</span>
-        </a>
-      </li>
-      <li>
-        <a href="#menu-inteligente" class="rail-item" data-section="menu-inteligente">
-          <span class="rail-dot"></span>
-          <span class="rail-label">03 / MENÚ QR</span>
-        </a>
-      </li>
-      <li>
-        <a href="#proyectos" class="rail-item" data-section="proyectos">
-          <span class="rail-dot"></span>
-          <span class="rail-label">04 / CASOS REALES</span>
-        </a>
-      </li>
-      <li>
-        <a href="#contacto" class="rail-item" data-section="contacto">
-          <span class="rail-dot"></span>
-          <span class="rail-label">05 / CONTACTO</span>
-        </a>
-      </li>
-    </ul>
-  </aside>
-
     <!-- BARRA DE ESTUDIO CON RELOJ, DÓLAR, UF Y SELECTOR DE ENTORNOS PLANETARIOS -->
   <aside class="studio-bar" aria-label="Información de mercado y controles de física">
     <div class="studio-bar-inner">
@@ -216,7 +169,6 @@
     </section>
 
     <div class="tile col-12" style="margin-bottom: 30px; position: relative; padding: 44px;">
-      <img class="card-ambient-bg" src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Menú Inteligente" loading="lazy">
       <div class="card-content-layer">
         <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;">
           <div>
@@ -314,9 +266,6 @@
       <strong>¿Hablamos por WhatsApp?</strong>
     </span>
   </a>
-
-    <!-- TOAST FLOTANTE DE CONFIRMACIÓN -->
-  <div class="physics-hud-toast" id="physics-hud-toast" aria-live="polite"></div>
 
   <script src="js/engine.js"></script>
   

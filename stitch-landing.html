@@ -1179,53 +1179,6 @@ footer {
 </head>
 <body>
 
-  <!-- CANVAS ESPACIAL DE FONDO (Física magnética, gravedad variable y líquidos) -->
-  <canvas id="nebula-canvas"></canvas>
-  <div class="grid-bg" aria-hidden="true"></div>
-
-  <!-- CURSOR RETICULAR ESPACIAL (Alto contraste, Cero desenfoque) -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- MENÚ LATERAL IZQUIERDO QUE SE ARMA AL BAJAR (SCROLL-SPY RAIL) -->
-  <aside class="scroll-rail" id="scroll-rail" aria-label="Navegación de progreso en la página">
-    <div class="scroll-rail-line">
-      <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
-    </div>
-    <ul class="scroll-rail-list">
-      <li>
-        <a href="#inicio" class="rail-item active" data-section="inicio">
-          <span class="rail-dot"></span>
-          <span class="rail-label">01 / INICIO</span>
-        </a>
-      </li>
-      <li>
-        <a href="#servicios" class="rail-item" data-section="servicios">
-          <span class="rail-dot"></span>
-          <span class="rail-label">02 / 4 SERVICIOS</span>
-        </a>
-      </li>
-      <li>
-        <a href="#menu-inteligente" class="rail-item" data-section="menu-inteligente">
-          <span class="rail-dot"></span>
-          <span class="rail-label">03 / MENÚ QR</span>
-        </a>
-      </li>
-      <li>
-        <a href="#proyectos" class="rail-item" data-section="proyectos">
-          <span class="rail-dot"></span>
-          <span class="rail-label">04 / CASOS REALES</span>
-        </a>
-      </li>
-      <li>
-        <a href="#contacto" class="rail-item" data-section="contacto">
-          <span class="rail-dot"></span>
-          <span class="rail-label">05 / CONTACTO</span>
-        </a>
-      </li>
-    </ul>
-  </aside>
-
     <!-- BARRA DE ESTUDIO CON RELOJ, DÓLAR, UF Y SELECTOR DE ENTORNOS PLANETARIOS -->
   <aside class="studio-bar" aria-label="Información de mercado y controles de física">
     <div class="studio-bar-inner">
@@ -1384,7 +1337,6 @@ footer {
       <div class="board">
         <!-- 1. Marketing Digital como Servicio -->
         <div class="service-card service-card-1 col-6">
-          <img class="card-ambient-bg" src="https://images.pexels.com/photos/905163/pexels-photo-905163.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Marketing Digital" loading="lazy">
           <div class="card-content-layer">
             <div class="service-icon" style="background: var(--accent-subtle); color: var(--accent);">🚀</div>
             <span class="chip chip-accent">01 / ATRACCIÓN & DEMANDA</span>
@@ -1406,7 +1358,6 @@ footer {
 
         <!-- 2. Consultoría TI -->
         <div class="service-card service-card-2 col-6">
-          <img class="card-ambient-bg" src="https://images.pexels.com/photos/17489157/pexels-photo-17489157.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Consultoría TI" loading="lazy">
           <div class="card-content-layer">
             <div class="service-icon" style="background: var(--cyan-subtle); color: var(--cyan);">💻</div>
             <span class="chip chip-cyan">02 / INFRAESTRUCTURA & SOPORTE</span>
@@ -1428,7 +1379,6 @@ footer {
 
         <!-- 3. Asesor Digital y en Ciberseguridad -->
         <div class="service-card service-card-3 col-6">
-          <img class="card-ambient-bg" src="https://cdn.pixabay.com/photo/2019/11/08/10/34/cyber-4610993_1280.jpg" alt="Ciberseguridad" loading="lazy">
           <div class="card-content-layer">
             <div class="service-icon" style="background: var(--purple-subtle); color: var(--purple);">🛡️</div>
             <span class="chip chip-purple">03 / BLINDAJE & RESILENCIA</span>
@@ -1450,7 +1400,6 @@ footer {
 
         <!-- 4. Venta como Servicio -->
         <div class="service-card service-card-4 col-6">
-          <img class="card-ambient-bg" src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ventas B2B" loading="lazy">
           <div class="card-content-layer">
             <div class="service-icon" style="background: var(--emerald-subtle); color: var(--emerald);">📈</div>
             <span class="chip chip-emerald">04 / CONVERSIÓN & VENTAS B2B</span>
@@ -1475,7 +1424,6 @@ footer {
     <!-- SECTION: BANNER MENÚ INTELIGENTE -->
     <section id="menu-inteligente" style="padding: 30px 0 60px;">
       <div class="tile col-12" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, #12141A 100%); border-color: rgba(245, 158, 11, 0.4); padding: 44px 36px; position: relative;">
-        <img class="card-ambient-bg" src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Restaurante Menú QR" loading="lazy">
         <div style="display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 36px; align-items: center;" class="card-content-layer">
           <div>
             <span class="chip chip-accent">Producto Propio para Gastronomía Chilena</span>
@@ -1706,9 +1654,6 @@ footer {
       <strong>¿Hablamos por WhatsApp?</strong>
     </span>
   </a>
-
-    <!-- TOAST FLOTANTE DE CONFIRMACIÓN -->
-  <div class="physics-hud-toast" id="physics-hud-toast" aria-live="polite"></div>
 
   <script src="js/engine.js"></script>
   

@@ -3076,3 +3076,202 @@ html, body {
   border-color: rgba(255, 255, 255, 0.26) !important;
   transform: translateY(-2px) !important;
 }
+
+/* ==========================================================================
+   IMPECCABLE EXECUTIVE REFINEMENT (Distill + Craft Floor)
+   Clean surfaces, disciplined palette, crisp typography, zero visual clutter
+   ========================================================================== */
+:root {
+  --bg: #090B0F;
+  --bg-alt: #0E1117;
+  --surface: #11141C;
+  --surface-hover: #161A24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(255, 255, 255, 0.20);
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  --accent: #F59E0B;
+}
+
+/* Browser surfaces themed to the palette */
+::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090B0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #232836;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #363E52;
+}
+
+/* Clean solid dark canvas, restore native pointer */
+body {
+  background: #090B0F !important;
+  color: #F8FAFC !important;
+  cursor: auto !important;
+}
+
+/* Permanently eliminate side rail, grid overlay, fake cursors & card blur photos */
+.scroll-rail,
+.grid-bg,
+.cursor-dot,
+.cursor-ring,
+.card-ambient-bg,
+#nebula-canvas,
+.bg-kinetic-stream {
+  display: none !important;
+}
+
+/* Crisp, solid editorial typography — no rainbow gradient text or hollow outline strokes */
+.chroma-title,
+.kinetic-line-3,
+.hero-statement .gradient-text {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  animation: none !important;
+  letter-spacing: -0.03em !important;
+}
+
+.kinetic-line-2 .outline-text {
+  color: #F59E0B !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+.kinetic-line-1 {
+  color: #94A3B8 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.kinetic-line-2,
+.kinetic-line-3 {
+  font-size: clamp(2.4rem, 6vw, 5.2rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.035em !important;
+}
+
+/* Remove decorative kickers/chips cluttering headings — keep hierarchy clean */
+.chip {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #94A3B8 !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: none !important;
+}
+
+.chip-accent {
+  color: #F59E0B !important;
+}
+
+/* Declare elevation once: clean 1px hairline border, no heavy stacked shadows */
+.service-card,
+.tile,
+.project-giant-item,
+.card,
+.stat-tile {
+  background: #10131A !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  transition: border-color 0.22s ease, background-color 0.22s ease !important;
+}
+
+.service-card:hover,
+.tile:hover,
+.project-giant-item:hover,
+.card:hover {
+  background: #141821 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Simplify project thumbs & emblems for executive restraint */
+.project-brand-emblem {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  background: #161A24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+.project-brand-emblem svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.project-number {
+  color: #64748B !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Top bar refined & quiet */
+.studio-bar {
+  height: 40px !important;
+  background: #090B0F !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 821px) {
+  nav.main-nav,
+  nav.main-nav.is-scrolled {
+    top: 40px !important;
+    background: rgba(9, 11, 15, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+  main.wrap,
+  main[style*="padding-top"] {
+    padding-top: 132px !important;
+  }
+}
+
+/* Tabular numerals for stats & financial indicators */
+.timecode-live,
+.finance-badge,
+.stat-number,
+.project-stat-num {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* One authored motion: crisp page entrance respecting reduced motion */
+@keyframes executiveFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main.wrap {
+  animation: executiveFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.wrap,
+  .ecosystem-brands-bar .brand-logo-strip {
+    animation: none !important;
+  }
+}
