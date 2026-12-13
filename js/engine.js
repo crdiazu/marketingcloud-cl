@@ -928,41 +928,26 @@
   // ==========================================================================
   // 8. LOS 20 OPERATIVOS: CORSARIOS (DEFIENDEN MOUSE) VS ASTRONAUTAS (DESTRUYEN MOUSE)
   // ==========================================================================
-  var TOTAL_OPS = isMobile ? 10 : 20;
+  var TOTAL_OPS = 8; // 4 por bando (4 Astronautas vs 4 Corsarios)
 
   var OPERATIVE_DEFS = [
-    // --- BANDO 'astronaut': LOS ASTRONAUTAS QUE QUIEREN DESTRUIR EL MOUSE (10 ARMAS DISTINTAS) ---
-    { id: 0, faction: 'astronaut', name: 'Astro-Saber', role: 'saber-knight', suit: '#FFFFFF', visor: '#38BDF8', pack: '#0284C7', weaponColor: '#38BDF8', weapon: 'laser-sword', ability: 'shield', attackR: 130, speed: 2.5, accel: 0.038, hp: 4 },
-    { id: 1, faction: 'astronaut', name: 'Astro-Missile', role: 'artillery', suit: '#F1F5F9', visor: '#F59E0B', pack: '#D97706', weaponColor: '#F59E0B', weapon: 'homing-missile', ability: 'turbo', attackR: 210, speed: 2.1, accel: 0.032, hp: 3 },
-    { id: 2, faction: 'astronaut', name: 'Astro-Laser', role: 'beamer', suit: '#E2E8F0', visor: '#06B6D4', pack: '#0891B2', weaponColor: '#06B6D4', weapon: 'continuous-beam', ability: 'shield', attackR: 185, speed: 1.9, accel: 0.028, hp: 4 },
-    { id: 3, faction: 'astronaut', name: 'Astro-Med1', role: 'medic', suit: '#ECFDF5', visor: '#10B981', pack: '#059669', weaponColor: '#10B981', weapon: 'sonic-cannon', ability: 'shield', attackR: 170, speed: 2.3, accel: 0.034, hp: 3 },
-    { id: 4, faction: 'astronaut', name: 'Astro-Tesla', role: 'shock-trooper', suit: '#FFFFFF', visor: '#818CF8', pack: '#4338CA', weaponColor: '#818CF8', weapon: 'tesla-lightning', ability: 'turbo', attackR: 165, speed: 2.2, accel: 0.032, hp: 3 },
-    { id: 5, faction: 'astronaut', name: 'Astro-Cryo', role: 'cryo', suit: '#E0F2FE', visor: '#38BDF8', pack: '#0369A1', weaponColor: '#7DD3FC', weapon: 'cryo-ray', ability: 'smoke', attackR: 200, speed: 1.9, accel: 0.028, hp: 3 },
-    { id: 6, faction: 'astronaut', name: 'Astro-Boomer', role: 'skirmisher', suit: '#F8FAFC', visor: '#FBBF24', pack: '#B45309', weaponColor: '#FBBF24', weapon: 'boomerang', ability: 'turbo', attackR: 175, speed: 2.4, accel: 0.035, hp: 3 },
-    { id: 7, faction: 'astronaut', name: 'Astro-Paladin', role: 'saber-knight', suit: '#FEF3C7', visor: '#F59E0B', pack: '#B45309', weaponColor: '#FFEA00', weapon: 'laser-sword', ability: 'shield', attackR: 120, speed: 2.6, accel: 0.04, hp: 4 },
-    { id: 8, faction: 'astronaut', name: 'Astro-Vortex', role: 'heavy', suit: '#F3E8FF', visor: '#A855F7', pack: '#7E22CE', weaponColor: '#C084FC', weapon: 'gravity-vortex', ability: 'warp', attackR: 195, speed: 2.0, accel: 0.03, hp: 3 },
-    { id: 9, faction: 'astronaut', name: 'Astro-Med2', role: 'medic', suit: '#FFFFFF', visor: '#2DD4BF', pack: '#0F766E', weaponColor: '#2DD4BF', weapon: 'scatter-blaster', ability: 'smoke', attackR: 180, speed: 2.2, accel: 0.032, hp: 3 },
+    // --- BANDO 'astronaut': 4 ASTRONAUTAS ÚNICOS (PELEAN ENTRE ELLOS, CONTRA CORSARIOS Y CONTRA EL MOUSE) ---
+    { id: 0, faction: 'astronaut', name: 'Astro-Saber',  role: 'saber-knight',  suit: '#FFFFFF', visor: '#38BDF8', pack: '#0284C7', weaponColor: '#38BDF8', weapon: 'laser-sword',     ability: 'shield', attackR: 125, speed: 2.6, accel: 0.040, hp: 4 },
+    { id: 1, faction: 'astronaut', name: 'Astro-Nova',   role: 'artillery',     suit: '#FEF3C7', visor: '#F59E0B', pack: '#D97706', weaponColor: '#F59E0B', weapon: 'homing-missile',  ability: 'turbo',  attackR: 215, speed: 2.1, accel: 0.032, hp: 3 },
+    { id: 2, faction: 'astronaut', name: 'Astro-Volt',   role: 'shock-trooper', suit: '#E0E7FF', visor: '#818CF8', pack: '#4338CA', weaponColor: '#818CF8', weapon: 'tesla-lightning', ability: 'warp',   attackR: 165, speed: 2.3, accel: 0.035, hp: 3 },
+    { id: 3, faction: 'astronaut', name: 'Astro-Cryo',   role: 'cryo',          suit: '#E0F2FE', visor: '#06B6D4', pack: '#0369A1', weaponColor: '#7DD3FC', weapon: 'cryo-ray',        ability: 'smoke',  attackR: 195, speed: 1.9, accel: 0.028, hp: 4 },
 
-    // --- BANDO 'corsair': LOS CORSARIOS QUE DEFIENDEN Y PROTEGEN EL MOUSE (10 ARMAS DISTINTAS) ---
-    { id: 10, faction: 'corsair', name: 'Corsair-Saber', role: 'saber-knight', suit: '#1E293B', visor: '#EF4444', pack: '#991B1B', weaponColor: '#EF4444', weapon: 'laser-sword', ability: 'turbo', guardR: 65, speed: 2.7, accel: 0.042, hp: 4 },
-    { id: 11, faction: 'corsair', name: 'Corsair-Rail', role: 'sniper', suit: '#0F172A', visor: '#F43F5E', pack: '#BE123C', weaponColor: '#F43F5E', weapon: 'railgun', ability: 'smoke', guardR: 105, speed: 2.3, accel: 0.035, hp: 3 },
-    { id: 12, faction: 'corsair', name: 'Corsair-Pyro', role: 'pyro', suit: '#334155', visor: '#F97316', pack: '#C2410C', weaponColor: '#F97316', weapon: 'flamethrower', ability: 'turbo', guardR: 75, speed: 2.6, accel: 0.038, hp: 3 },
-    { id: 13, faction: 'corsair', name: 'Corsair-Doc1', role: 'medic', suit: '#18181B', visor: '#22C55E', pack: '#15803D', weaponColor: '#4ADE80', weapon: 'sonic-cannon', ability: 'smoke', guardR: 85, speed: 2.3, accel: 0.035, hp: 3 },
-    { id: 14, faction: 'corsair', name: 'Corsair-Rocket', role: 'artillery', suit: '#27272A', visor: '#FB923C', pack: '#9A3412', weaponColor: '#FB923C', weapon: 'homing-missile', ability: 'shield', guardR: 95, speed: 2.3, accel: 0.034, hp: 3 },
-    { id: 15, faction: 'corsair', name: 'Corsair-Titan', role: 'guardian', suit: '#09090B', visor: '#DC2626', pack: '#7F1D1D', weaponColor: '#F87171', weapon: 'plasma-mortar', ability: 'shield', guardR: 52, speed: 1.9, accel: 0.03, hp: 4 },
-    { id: 16, faction: 'corsair', name: 'Corsair-Blade', role: 'saber-knight', suit: '#1E1B4B', visor: '#A855F7', pack: '#581C87', weaponColor: '#C084FC', weapon: 'laser-sword', ability: 'warp', guardR: 70, speed: 2.8, accel: 0.044, hp: 4 },
-    { id: 17, faction: 'corsair', name: 'Corsair-Tesla', role: 'shock-trooper', suit: '#262626', visor: '#FBBF24', pack: '#78350F', weaponColor: '#FBBF24', weapon: 'tesla-lightning', ability: 'smoke', guardR: 88, speed: 2.3, accel: 0.034, hp: 3 },
-    { id: 18, faction: 'corsair', name: 'Corsair-Vortex', role: 'heavy', suit: '#1C1917', visor: '#EC4899', pack: '#831843', weaponColor: '#F472B6', weapon: 'gravity-vortex', ability: 'smoke', guardR: 100, speed: 2.3, accel: 0.034, hp: 3 },
-    { id: 19, faction: 'corsair', name: 'Corsair-Beam', role: 'beamer', suit: '#111827', visor: '#EF4444', pack: '#991B1B', weaponColor: '#EF4444', weapon: 'continuous-beam', ability: 'warp', guardR: 80, speed: 2.4, accel: 0.036, hp: 3 }
+    // --- BANDO 'corsair': 4 CORSARIOS ÚNICOS (DEFIENDEN Y PROTEGEN EL MOUSE) ---
+    { id: 4, faction: 'corsair',   name: 'Corsair-Rail',   role: 'sniper',   suit: '#0F172A', visor: '#F43F5E', pack: '#BE123C', weaponColor: '#F43F5E', weapon: 'railgun',         ability: 'smoke',  guardR: 105, speed: 2.3, accel: 0.035, hp: 3 },
+    { id: 5, faction: 'corsair',   name: 'Corsair-Pyro',   role: 'pyro',     suit: '#334155', visor: '#F97316', pack: '#C2410C', weaponColor: '#F97316', weapon: 'flamethrower',    ability: 'turbo',  guardR: 72,  speed: 2.6, accel: 0.040, hp: 3 },
+    { id: 6, faction: 'corsair',   name: 'Corsair-Vortex', role: 'heavy',    suit: '#1C1917', visor: '#EC4899', pack: '#831843', weaponColor: '#F472B6', weapon: 'gravity-vortex',  ability: 'shield', guardR: 92,  speed: 2.1, accel: 0.032, hp: 4 },
+    { id: 7, faction: 'corsair',   name: 'Corsair-Beam',   role: 'beamer',   suit: '#111827', visor: '#EF4444', pack: '#991B1B', weaponColor: '#EF4444', weapon: 'continuous-beam', ability: 'warp',   guardR: 82,  speed: 2.4, accel: 0.036, hp: 3 }
   ];
 
   var operatives = [];
 
   for (var i = 0; i < TOTAL_OPS; i++) {
     var defIndex = i;
-    if (isMobile) {
-      defIndex = (i < 5) ? i : (10 + (i - 5));
-    }
     var def = OPERATIVE_DEFS[defIndex] || OPERATIVE_DEFS[0];
 
     operatives.push({
@@ -1766,7 +1751,7 @@
       var hitOp = false;
       for (var opK = 0; opK < operatives.length; opK++) {
         var targetOp = operatives[opK];
-        if (!targetOp.alive || targetOp.faction === pr.faction || targetOp.spawnInvuln > 0) continue;
+        if (!targetOp.alive || targetOp.id === pr.ownerId || (pr.faction === 'corsair' && targetOp.faction === 'corsair') || targetOp.spawnInvuln > 0) continue;
 
         if (Math.hypot(targetOp.x - pr.x, targetOp.y - pr.y) < 14) {
           hitOp = true;
@@ -1922,7 +1907,8 @@
         if (!otherOp.alive) continue;
 
         var dScan = Math.hypot(otherOp.x - op.x, otherOp.y - op.y);
-        if (otherOp.faction !== op.faction) {
+        var isEnemy = (op.faction === 'astronaut') ? true : (otherOp.faction !== op.faction);
+        if (isEnemy) {
           if (dScan < nearestEnemyDist) {
             nearestEnemyDist = dScan;
             nearestEnemy = otherOp;
