@@ -36,11 +36,6 @@
       "permanent": true
     },
     {
-      "source": "/servicios",
-      "destination": "/servicios",
-      "permanent": true
-    },
-    {
       "source": "/marketing-digital",
       "destination": "/servicios",
       "permanent": true
@@ -48,11 +43,6 @@
     {
       "source": "/marketing-como-servicio",
       "destination": "/servicios",
-      "permanent": true
-    },
-    {
-      "source": "/portafolio",
-      "destination": "/portafolio",
       "permanent": true
     },
     {
@@ -78,11 +68,6 @@
     {
       "source": "/facts",
       "destination": "/tecnovoa",
-      "permanent": true
-    },
-    {
-      "source": "/contacto",
-      "destination": "/contacto",
       "permanent": true
     },
     {
