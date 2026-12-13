@@ -3134,7 +3134,6 @@ body {
 .cursor-dot,
 .cursor-ring,
 .card-ambient-bg,
-#nebula-canvas,
 .bg-kinetic-stream {
   display: none !important;
 }
@@ -3273,5 +3272,94 @@ main.wrap {
   main.wrap,
   .ecosystem-brands-bar .brand-logo-strip {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   MODERN EXECUTIVE MOTION (Ambient Canvas + 3D Interactive Cards + Reveal)
+   ========================================================================== */
+#nebula-canvas {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.wrap, main.wrap, footer, nav.main-nav, .studio-bar {
+  position: relative;
+  z-index: 2;
+}
+
+.studio-bar { position: fixed !important; z-index: 1002 !important; }
+nav.main-nav { position: fixed !important; z-index: 1001 !important; }
+
+/* Interactive 3D moving cards with subtle spotlight sheen */
+.service-card,
+.tile,
+.project-giant-item,
+.card {
+  background: rgba(16, 19, 26, 0.90) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              box-shadow 0.25s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before,
+.tile::before,
+.project-giant-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.09), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.service-card:hover::before,
+.tile:hover::before,
+.project-giant-item:hover::before {
+  opacity: 1;
+}
+
+.service-card:hover,
+.tile:hover,
+.project-giant-item:hover,
+.card:hover {
+  background: rgba(20, 24, 33, 0.95) !important;
+  border-color: rgba(245, 158, 11, 0.32) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.08) !important;
+}
+
+/* Smooth scroll-reveal for sections & cards */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
