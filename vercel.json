@@ -31,62 +31,62 @@
       "permanent": true
     },
     {
-      "source": "/services/?",
+      "source": "/services",
       "destination": "/servicios",
       "permanent": true
     },
     {
-      "source": "/servicios/?",
+      "source": "/servicios",
       "destination": "/servicios",
       "permanent": true
     },
     {
-      "source": "/marketing-digital/?",
+      "source": "/marketing-digital",
       "destination": "/servicios",
       "permanent": true
     },
     {
-      "source": "/marketing-como-servicio/?",
+      "source": "/marketing-como-servicio",
       "destination": "/servicios",
       "permanent": true
     },
     {
-      "source": "/portafolio/?",
+      "source": "/portafolio",
       "destination": "/portafolio",
       "permanent": true
     },
     {
-      "source": "/portafolio-2/?",
+      "source": "/portafolio-2",
       "destination": "/portafolio",
       "permanent": true
     },
     {
-      "source": "/about/?",
+      "source": "/about",
       "destination": "/sobre-mi",
       "permanent": true
     },
     {
-      "source": "/profile/?",
+      "source": "/profile",
       "destination": "/sobre-mi",
       "permanent": true
     },
     {
-      "source": "/consultor-ti-2/?",
+      "source": "/consultor-ti-2",
       "destination": "/tecnovoa",
       "permanent": true
     },
     {
-      "source": "/facts/?",
+      "source": "/facts",
       "destination": "/tecnovoa",
       "permanent": true
     },
     {
-      "source": "/contacto/?",
+      "source": "/contacto",
       "destination": "/contacto",
       "permanent": true
     },
     {
-      "source": "/noticias-ti-ciberseguridad-marketing-ventas-servicios/?",
+      "source": "/noticias-ti-ciberseguridad-marketing-ventas-servicios",
       "destination": "/",
       "permanent": true
     }
