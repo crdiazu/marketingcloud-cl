@@ -3029,3 +3029,50 @@ html, body {
   margin-bottom: 12px;
   display: block;
 }
+
+/* ==========================================================================
+   ECOSISTEMA DE MARCAS ELEGANTE (MONOCROMO GRIS + MARQUEE INFINITO)
+   ========================================================================== */
+.ecosystem-brands-bar {
+  margin-top: 32px !important;
+  padding-top: 22px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
+}
+
+.ecosystem-brands-bar .brand-logo-strip {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: max-content !important;
+  gap: 14px !important;
+  animation: brandMarqueeScroll 38s linear infinite !important;
+}
+
+.ecosystem-brands-bar:hover .brand-logo-strip {
+  animation-play-state: paused !important;
+}
+
+@keyframes brandMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.brand-logo-badge {
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #94A3B8 !important;
+  filter: grayscale(100%) opacity(0.75) !important;
+  transition: filter 0.25s ease, color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.brand-logo-badge:hover {
+  filter: grayscale(0%) opacity(1) !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  transform: translateY(-2px) !important;
+}
