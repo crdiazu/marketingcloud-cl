@@ -26,7 +26,7 @@
   ],
   "redirects": [
     {
-      "source": "/marketing-para-pequenas-empresas/?",
+      "source": "/marketing-para-pequenas-empresas",
       "destination": "/",
       "permanent": true
     },
